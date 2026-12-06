@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Доступно каждому — цифровые технологии</title>
+<style>
+:root{--ink:#111827;--pink:#c56c85;--paper:#f7f8fb;--muted:#687080;--card:#fff;--line:#e7e9ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{padding:24px 5vw 12px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.02em}.brand span{color:var(--pink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:650}
+button:hover{border-color:var(--pink);transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6a1b3;outline-offset:3px}
+main{max-width:1500px;margin:0 auto;padding:18px 3vw 48px}
+.intro{text-align:center;margin:10px auto 30px;max-width:800px}
+.eyebrow{color:var(--pink);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.15;margin:10px 0}
+.intro p{color:var(--muted);font-size:1.05rem;margin:10px auto}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);align-items:stretch}
+.stage{position:relative;background:var(--ink);border-radius:40px;padding:9px;min-width:0;box-shadow:0 10px 24px #17203320}
+.stage:not(:last-child):after{content:"→";position:absolute;right:-34px;top:46%;font-size:27px;color:var(--pink);font-weight:800}
+.panel{background:var(--card);border-radius:32px;min-height:540px;padding:30px 26px;display:flex;flex-direction:column}
+.step{color:var(--pink);font-size:.78rem;font-weight:800;letter-spacing:.12em}
+h2{font-family:Georgia,serif;font-size:1.42rem;margin:22px 0 24px}
+.inner{background:#f8f9fb;border:1px solid #eef0f3;border-radius:28px;padding:24px;box-shadow:0 3px 3px #10182818;flex:1}
+.option{display:flex;align-items:flex-start;gap:12px;padding:12px 10px;border-radius:14px;margin:5px 0;cursor:pointer}
+.option:hover,.option.selected{background:#f7eaf0}
+.option input{accent-color:var(--pink);margin-top:5px;width:18px;height:18px}
+.option strong{display:block}.option small{display:block;color:var(--muted);font-size:.9rem}
+.action{background:var(--ink);color:white;border-color:var(--ink);margin-top:15px;width:100%}
+.action:hover{background:#273247;color:#fff}
+.lesson-list{padding-left:23px;margin:0}.lesson-list li{padding:0 0 13px 4px}
+.note{font-size:.9rem;color:var(--muted);margin-top:16px}
+.pill{display:inline-block;background:#f7eaf0;color:#8d4059;padding:5px 10px;border-radius:30px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+.quiz-q{font-weight:750;margin:4px 0 14px}
+.answer{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:13px;margin:9px 0;background:#fff;cursor:pointer}
+.answer input{accent-color:var(--pink);margin-right:8px}
+#result{font-weight:700;margin-top:14px;min-height:28px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 20px 30px}
+.access-note{font-size:.85rem;color:var(--muted);margin:18px 0 0}
+body.high-contrast{--paper:#000;--card:#000;--ink:#fff;--muted:#f2f2f2;--line:#fff;background:#000;color:#fff}
+body.high-contrast .panel,body.high-contrast button,body.high-contrast .answer{background:#000;color:#fff;border:1px solid #fff}
+body.high-contrast .inner{background:#111;border-color:#fff}
+body.high-contrast .option:hover,body.high-contrast .option.selected{background:#333}
+body.large-text{font-size:19px}
+@media(max-width:950px){.flow{grid-template-columns:1fr;max-width:650px;margin:auto}.stage:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-38px;z-index:2}.panel{min-height:0}.intro{text-align:left}}
+@media(max-width:520px){header{padding:18px 5vw}.tools button{padding:8px 10px;font-size:.9rem}main{padding:10px 4vw 35px}.stage{border-radius:30px}.panel{padding:23px 18px;border-radius:23px}.inner{padding:18px;border-radius:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ДОСТУПНО <span>КАЖДОМУ</span></div>
+  <div class="tools" aria-label="Настройки доступности">
+    <button id="fontBtn" type="button" aria-pressed="false">А+ Размер текста</button>
+    <button id="contrastBtn" type="button" aria-pressed="false">◐ Контраст</button>
+    <button id="readBtn" type="button">▶ Озвучить урок</button>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">Цифровая доступность • мини-урок</div>
+    <h1>Технологии должны быть доступны каждому</h1>
+    <p>Выбери удобный формат, изучи материал и проверь, что запомнил. Сайт создан с учётом разных потребностей пользователей.</p>
+  </section>
+  <section class="flow" aria-label="Этапы обучения">
+    <article class="stage">
+      <div class="panel">
+        <div class="step">01 / ВЫБОР</div>
+        <h2>Выбери формат</h2>
+        <div class="inner">
+          <label class="option selected"><input type="radio" name="format" value="text" checked><span><strong>Краткий текст</strong><small>Пять главных мыслей</small></span></label>
+          <label class="option"><input type="radio" name="format" value="audio"><span><strong>Аудио</strong><small>Озвучивание текста с паузами</small></span></label>
+          <label class="option"><input type="radio" name="format" value="scheme"><span><strong>Схема</strong><small>Шаги и простые объяснения</small></span></label>
+          <p class="note">Можно пользоваться клавиатурой, увеличивать текст и включать высокий контраст.</p>
+          <button class="action" id="chooseBtn" type="button">Открыть урок</button>
+        </div>
+      </div>
+    </article>
+    <article class="stage">
+      <div class="panel">
+        <div class="step">02 / УРОК</div>
+        <h2>Цифровая доступность</h2>
+        <div class="inner" id="lesson" aria-live="polite">
+          <span class="pill">Краткий текст</span>
+          <ol class="lesson-list">
+            <li>Доступный сайт понятен и удобен для разных людей.</li>
+            <li>Крупный текст помогает людям с нарушениями зрения.</li>
+            <li>Озвучивание текста помогает тем, кому трудно читать.</li>
+            <li>Субтитры делают видео понятнее людям с нарушениями слуха.</li>
+            <li>Клавиатурная навигация помогает пользоваться сайтом без мыши.</li>
+          </ol>
+        </div>
+        <p class="access-note">Совет: используй кнопки выше, чтобы изменить отображение страницы.</p>
+      </div>
+    </article>
+    <article class="stage">
+      <div class="panel">
+        <div class="step">03 / ПРОВЕРКА</div>
+        <h2>Проверь понимание</h2>
+        <div class="inner">
+          <p class="quiz-q">Какая функция помогает людям, которым трудно читать мелкий текст?</p>
+          <label class="answer"><input type="radio" name="quiz" value="a"> Автоматическая музыка</label>
+          <label class="answer"><input type="radio" name="quiz" value="b"> Увеличение размера текста</label>
+          <label class="answer"><input type="radio" name="quiz" value="c"> Смена фонового изображения</label>
+          <button class="action" id="checkBtn" type="button">Проверить ответ</button>
+          <div id="result" role="status" aria-live="polite"></div>
+          <p class="note">Выбери один ответ и нажми кнопку проверки.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>Проект об инклюзивных информационных технологиях · Учимся в удобном формате</footer>
+<script>
+const lesson=document.getElementById('lesson');
+const textItems=[
+'Доступный сайт понятен и удобен для разных людей.',
+'Крупный текст помогает людям с нарушениями зрения.',
+'Озвучивание текста помогает тем, кому трудно читать.',
+'Субтитры делают видео понятнее людям с нарушениями слуха.',
+'Клавиатурная навигация помогает пользоваться сайтом без мыши.'
+];
+function renderLesson(mode){
+  const labels={text:'Краткий текст',audio:'Аудио',scheme:'Схема'};
+  let body='';
+  if(mode==='scheme'){
+    body='<ol class="lesson-list"><li><b>Увидеть:</b> увеличить текст и выбрать контраст.</li><li><b>Услышать:</b> включить озвучивание текста.</li><li><b>Прочитать:</b> использовать субтитры к видео.</li><li><b>Управлять:</b> перемещаться клавишей Tab и нажимать Enter.</li><li><b>Проверить:</b> убедиться, что все кнопки понятны.</li></ol>';
+  }else if(mode==='audio'){
+    body='<p>Этот режим предназначен для прослушивания. Нажми кнопку «Озвучить урок» вверху страницы. Браузер прочитает основные правила доступности.</p><ol class="lesson-list">'+textItems.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+  }else{
+    body='<ol class="lesson-list">'+textItems.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+  }
+  lesson.innerHTML='<span class="pill">'+labels[mode]+'</span>'+body;
+  document.querySelectorAll('.option').forEach(el=>el.classList.toggle('selected',el.querySelector('input').checked));
+}
+document.getElementById('chooseBtn').addEventListener('click',()=>{
+  const mode=document.querySelector('input[name="format"]:checked').value;
+  renderLesson(mode);
+  lesson.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.querySelectorAll('input[name="format"]').forEach(el=>el.addEventListener('change',()=>renderLesson(el.value)));
+document.getElementById('fontBtn').addEventListener('click',e=>{
+  document.body.classList.toggle('large-text');
+  e.currentTarget.setAttribute('aria-pressed',document.body.classList.contains('large-text'));
+});
+document.getElementById('contrastBtn').addEventListener('click',e=>{
+  document.body.classList.toggle('high-contrast');
+  e.currentTarget.setAttribute('aria-pressed',document.body.classList.contains('high-contrast'));
+});
+document.getElementById('readBtn').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){alert('Озвучивание не поддерживается этим браузером.');return;}
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance('Цифровая доступность. '+textItems.join(' '));
+  utterance.lang='ru-RU';utterance.rate=.9;speechSynthesis.speak(utterance);
+});
+document.getElementById('checkBtn').addEventListener('click',()=>{
+  const answer=document.querySelector('input[name="quiz"]:checked');
+  const result=document.getElementById('result');
+  if(!answer){result.textContent='Сначала выбери вариант ответа.';result.style.color='inherit';return;}
+  if(answer.value==='b'){result.textContent='Верно! Крупный текст помогает читать информацию.';result.style.color='#247448';}
+  else{result.textContent='Пока неверно. Подумай, какая настройка делает буквы крупнее.';result.style.color='#a34a60';}
+});
+</script>
+</body>
+</html>
